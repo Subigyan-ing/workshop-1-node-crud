@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const Professional = require("./models/professional");
+const authController = require("./controller/authController");
 
 const app = express();
 app.use(express.json());
@@ -101,6 +102,9 @@ app.delete("/api/professionals/:id", async (req, res) => {
     res.status(500).json({ message: error.message || "Something went wrong" });
   }
 });
+
+app.post("/api/register", authController.register);
+app.post("/api/login", authController.login);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
